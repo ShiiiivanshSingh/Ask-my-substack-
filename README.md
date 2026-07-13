@@ -1,6 +1,6 @@
 <div align="center">
 
-# Ask My Ssbstack Articles!
+# Ask My Substack Articles!
 
 <img src="https://github.com/user-attachments/assets/69882420-9a88-4051-bf4b-1d1a3e672eac" width="700" alt="Ask My Articles Screenshot">
 
