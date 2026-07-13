@@ -1,8 +1,8 @@
 <div align="center">
 
-# Ask My Articles!
+# Ask My Ssbstack Articles!
 
-<img src="" width="700" alt="Ask My Articles Screenshot">
+<img src="https://github.com/user-attachments/assets/69882420-9a88-4051-bf4b-1d1a3e672eac" width="700" alt="Ask My Articles Screenshot">
 
 </div>
 
@@ -10,12 +10,9 @@
 
 ## Why I made this
 
-A while ago my brother mentioned semantic caching in passing, and I couldn't stop thinking about it. Not the usual cache where changing a few words gives you a cache miss, but one that understands when two differently phrased questions are really asking the same thing.
+I've been writing for years, but most of it ended up buried in an archive after one read. I wanted to build something that let people actually explore those ideas.
 
-I wanted to build it instead of just reading about it.
-
-At the same time I had years of Substack essays, takes, and ideas sitting around. It felt like a waste to let all of that just exist as a static archive, so I decided to turn it into something I could actually have conversations with.
-
+Around the same time, my brother mentioned semantic caching. I went down the rabbit hole, had a lot of fun learning how it worked, and decided to build it myself. This project became both: a way to make years of writing conversational, and an excuse to learn something new.
 
 
 ## What it does
