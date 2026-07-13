@@ -1,0 +1,2 @@
+post_id,timestamp,email,post_type,post_audience,active_subscription,country,city,region,device_type,client_os,client_type,user_agent
+202474891,2026-06-21T06:38:51.089Z,shivanshpratapsingh0807@gmail.com,newsletter,everyone,false,IN,,,,,,Mozilla/5.0
