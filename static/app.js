@@ -6,6 +6,7 @@ const emptyState = document.getElementById("empty-state");
 const sidebar = document.getElementById("sidebar");
 const sidebarCollapse = document.getElementById("sidebar-collapse");
 const sidebarExpand = document.getElementById("sidebar-expand");
+const sidebarBackdrop = document.getElementById("sidebar-backdrop");
 const historyList = document.getElementById("history-list");
 const historyEmpty = document.getElementById("history-empty");
 
@@ -60,28 +61,42 @@ function renderHistory() {
 }
 
 const SIDEBAR_KEY = "askWritesSidebarOpen";
+const isMobile = () => window.innerWidth <= 820;
 
 function setSidebarOpen(open) {
   if (open) {
     sidebar.classList.remove("hidden");
+    sidebar.classList.add("open");
     sidebarExpand.classList.add("hidden");
     document.body.classList.remove("sidebar-collapsed");
+    if (isMobile()) sidebarBackdrop.classList.add("visible");
   } else {
-    sidebar.classList.add("hidden");
+    sidebar.classList.remove("open");
     sidebarExpand.classList.remove("hidden");
     document.body.classList.add("sidebar-collapsed");
+    sidebarBackdrop.classList.remove("visible");
+    // On mobile keep visible in DOM but slid out; on desktop hide it
+    if (!isMobile()) sidebar.classList.add("hidden");
   }
   localStorage.setItem(SIDEBAR_KEY, open ? "1" : "0");
 }
 
 sidebarCollapse.addEventListener("click", () => setSidebarOpen(false));
 sidebarExpand.addEventListener("click", () => setSidebarOpen(true));
+sidebarBackdrop.addEventListener("click", () => setSidebarOpen(false));
 
-setSidebarOpen(localStorage.getItem(SIDEBAR_KEY) === "1");
+// Restore saved state, but always start collapsed on mobile
+const savedOpen = localStorage.getItem(SIDEBAR_KEY) === "1";
+setSidebarOpen(!isMobile() && savedOpen);
 
 
 renderHistory();
 
+// History nudge in empty state opens the sidebar
+const historyNudge = document.getElementById("history-nudge");
+if (historyNudge) {
+  historyNudge.addEventListener("click", () => setSidebarOpen(true));
+}
 
 terminalFab.addEventListener("click", () => {
   terminalPanel.classList.toggle("hidden");
@@ -203,6 +218,11 @@ function createTicket(query) {
   ticket.appendChild(answerEl);
   ticket.appendChild(footer);
   ticketsEl.prepend(ticket);
+
+  // Wait one frame for layout to settle (e.g. empty state hiding) then scroll
+  requestAnimationFrame(() => {
+    ticket.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   return { ticket, serialEl, answerEl, footer };
 }

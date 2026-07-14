@@ -4,11 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ask Writes</title>
+  <title>Ask My Articles</title>
   <meta name="description" content="Ask anything about my published Substack essays, takes, and ideas.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -17,6 +19,10 @@
 <body>
 
   <div class="app-shell">
+
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
     <aside id="sidebar" class="sidebar hidden">
       <div class="sidebar-header">
         <span class="sidebar-title">HISTORY</span>
@@ -24,12 +30,12 @@
           title="Collapse">&laquo;</button>
       </div>
       <ul id="history-list" class="history-list"></ul>
-      <p id="history-empty" class="setting-note">Nothing here yet &mdash; ask something and it'll show up.</p>
+      <p id="history-empty" class="setting-note">Nothing here yet &mdash; ask something and it&rsquo;ll show up.</p>
     </aside>
 
     <button id="sidebar-expand" class="sidebar-expand" aria-label="Show history" title="Show history">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="4" x2="20" y1="12" y2="12" />
         <line x1="4" x2="20" y1="6" y2="6" />
         <line x1="4" x2="20" y1="18" y2="18" />
@@ -41,7 +47,7 @@
         <div class="wordmark">ASK<span class="wordmark-accent">/</span>SUBSTACK!</div>
         <div class="topbar-right">
           <a href="https://sh1vansh.substack.com" target="_blank" rel="noopener noreferrer" class="entry-pill">
-            <i class="fas fa-pen-nib"></i>&nbsp;SUBSTACK
+            <i class="fas fa-pen-nib"></i><span>&nbsp;SUBSTACK</span>
           </a>
           <a href="https://github.com/ShiiiivanshSingh" target="_blank" rel="noopener noreferrer" class="entry-pill">
             <i class="fab fa-github"></i>
@@ -52,7 +58,7 @@
       <main>
         <section class="hero">
           <h1>ASK MY<br>ARTICLES!</h1>
-          <p class="hero-sub">QUERY EVERY ESSAY, TAKE, AND IDEA I'VE PUBLISHED!</p>
+          <p class="hero-sub">EVERY ESSAY, TAKE, AND IDEA &mdash; YOURS TO EXPLORE</p>
         </section>
 
         <section class="ask-box">
@@ -86,7 +92,7 @@
             data-query="what is the article about feeling like the beginning of the end">BEGINNING OF THE END</button>
           <button class="quick-btn" data-query="what did i write about frankfurt counterexamples">FRANKFURT
             CASES</button>
-          <button class="quick-btn" data-query="what did i write about thomson’s lamp">THOMSON'S LAMP</button>
+          <button class="quick-btn" data-query="what did i write about thomson's lamp">THOMSON'S LAMP</button>
           <button class="quick-btn" data-query="what did i write about the memory erasure lovers">MEMORY
             ERASURE</button>
           <button class="quick-btn" data-query="what did i write about absent qualia">ABSENT QUALIA</button>
@@ -94,7 +100,7 @@
           <button class="quick-btn" data-query="what did i write about maths having a happy ending">HAPPY ENDING
             MATHS</button>
           <button class="quick-btn" data-query="what did i write about no clutch being free">NO CLUTCH IS FREE</button>
-          <button class="quick-btn" data-query="what did i write about a shooter and a bomb">SHOOTER & BOMB</button>
+          <button class="quick-btn" data-query="what did i write about a shooter and a bomb">SHOOTER &amp; BOMB</button>
           <button class="quick-btn" data-query="what did i write about the homicidal chauffeur">HOMICIDAL
             CHAUFFEUR</button>
           <button class="quick-btn" data-query="why is marrying someone mathematically hopeless">MATHS OF
@@ -119,26 +125,27 @@
             NIGHTMARE</button>
           <button class="quick-btn" data-query="what did i write about hints ruining my self image">RUINED SELF
             IMAGE</button>
-          <button class="quick-btn" data-query="what did i write about party, friends and sit-coms">SIT-COMS &
+          <button class="quick-btn" data-query="what did i write about party, friends and sit-coms">SIT-COMS &amp;
             FRIENDS</button>
           <button class="quick-btn" data-query="what did i write about a dark room">A DARK ROOM</button>
           <button class="quick-btn" data-query="what is my article i might have a problem about">I MIGHT HAVE A
             PROBLEM</button>
-          <button id="quick-dice-btn" class="quick-btn-dice" aria-label="Shuffle questions" title="Shuffle questions"><i class="fas fa-dice"></i></button>
+          <button id="quick-dice-btn" class="quick-btn-dice" aria-label="Shuffle questions" title="Shuffle questions"><i
+              class="fas fa-dice"></i></button>
         </section>
 
         <div id="tickets" aria-live="polite"></div>
 
         <div id="empty-state" class="empty-state">
           <div class="ticket-icon" aria-hidden="true">✦</div>
-          <p>YOUR WORDS ARE WAITING RIGHT HERE</p>
-          <p class="empty-sub">ask &ldquo;what did I write about loneliness?&rdquo; or &ldquo;what's my take on
-            nostalgia?&rdquo; &mdash; whatever's on your mind</p>
+          <p>YOUR WORDS ARE WAITING <span style="color:var(--accent)">RIGHT HERE</span></p>
+          <p class="empty-sub">ask &ldquo;what did I write about loneliness?&rdquo; or &ldquo;what&rsquo;s my take on
+            nostalgia?&rdquo; &mdash; whatever&rsquo;s on your mind</p>
+          <button id="history-nudge" class="history-nudge">MISSED SOMETHING? CHECK HISTORY &uarr;</button>
         </div>
       </main>
     </div>
   </div>
-
 
   <button id="terminal-fab" class="terminal-fab" aria-label="Open insights terminal"
     title="Insights terminal">✦</button>
